@@ -10,22 +10,30 @@ import extImg from '@assets/generated_images/service-exterior.jpg';
 import intImg from '@assets/generated_images/service-interior.jpg';
 
 // Gallery Photos — real customer work
-import gallery1 from '@assets/image_1783371584503.png';
-import gallery2 from '@assets/image_1783371611993.png';
-import gallery3 from '@assets/image_1783371640796.png';
-import gallery4 from '@assets/image_1783371661033.png';
-import gallery5 from '@assets/image_1783371727657.png';
-import gallery6 from '@assets/image_1783371767699.png';
-import gallery7 from '@assets/image_1783371819138.png';
+import gallery1  from '@assets/image_1783371584503.png';
+import gallery2  from '@assets/image_1783371611993.png';
+import gallery3  from '@assets/image_1783371640796.png';
+import gallery4  from '@assets/image_1783371661033.png';
+import gallery5  from '@assets/image_1783371727657.png';
+import gallery6  from '@assets/image_1783371767699.png';
+import gallery7  from '@assets/image_1783371819138.png';
+import gallery8  from '@assets/image_1783372401651.png';
+import gallery9  from '@assets/image_1783372479702.png';
+import gallery10 from '@assets/image_1783372507431.png';
+import gallery11 from '@assets/image_1783372544210.png';
 
 const galleryPhotos = [
-  { src: gallery1, alt: 'BMW M4 Competition freshly detailed at V.I.P Auto Care' },
-  { src: gallery2, alt: 'Lifted Ford F-150 after full detail service' },
-  { src: gallery3, alt: 'Land Rover Defender detailing in the wash bay' },
-  { src: gallery4, alt: 'Indian motorcycle detail job at V.I.P Auto Care' },
-  { src: gallery5, alt: 'Black BMW 3 Series interior and exterior detail' },
-  { src: gallery6, alt: 'Customer vehicle detail result at V.I.P Auto Care' },
-  { src: gallery7, alt: 'Premium auto detailing result at V.I.P Auto Care Wilmington' },
+  { src: gallery1,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery8,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery9,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery10, alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery5,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery11, alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery2,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery3,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery4,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery6,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
+  { src: gallery7,  alt: 'Vehicle detail at V.I.P Auto Care Wilmington' },
 ];
 
 const INSTAGRAM_URL = 'https://www.instagram.com/vip.auto.care/';
@@ -454,19 +462,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Masonry-style grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 auto-rows-[220px]">
+          {/* Uniform photo grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {galleryPhotos.map((photo, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.07 }}
-                className={`relative overflow-hidden rounded group cursor-pointer
-                  ${idx === 0 ? 'col-span-2 row-span-2' : ''}
-                  ${idx === 4 ? 'col-span-2' : ''}
-                `}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="relative aspect-square overflow-hidden rounded group cursor-pointer"
               >
                 <img
                   src={photo.src}
@@ -475,10 +480,7 @@ export default function HomePage() {
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-white text-sm font-medium leading-tight">{photo.alt}</p>
-                </div>
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             ))}
           </div>
