@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Star, MapPin, Clock, CheckCircle2, ChevronRight, Menu, X, Car, Droplets, Shield, Award } from 'lucide-react';
+import { Phone, Star, MapPin, Clock, CheckCircle2, ChevronRight, Menu, X, Car, Droplets, Shield, Award, Instagram, Facebook } from 'lucide-react';
 
 // Brand Assets
 import logoImg from '@assets/370072632_122111835296006660_8420904967322855527_n_1783369266816.jpg';
@@ -8,6 +8,28 @@ import shopImg from '@assets/485011143_3864150253829728_6759147202360986384_n_17
 import heroImg from '@assets/generated_images/hero-car.jpg';
 import extImg from '@assets/generated_images/service-exterior.jpg';
 import intImg from '@assets/generated_images/service-interior.jpg';
+
+// Gallery Photos — real customer work
+import gallery1 from '@assets/image_1783371584503.png';
+import gallery2 from '@assets/image_1783371611993.png';
+import gallery3 from '@assets/image_1783371640796.png';
+import gallery4 from '@assets/image_1783371661033.png';
+import gallery5 from '@assets/image_1783371727657.png';
+import gallery6 from '@assets/image_1783371767699.png';
+import gallery7 from '@assets/image_1783371819138.png';
+
+const galleryPhotos = [
+  { src: gallery1, alt: 'BMW M4 Competition freshly detailed at V.I.P Auto Care' },
+  { src: gallery2, alt: 'Lifted Ford F-150 after full detail service' },
+  { src: gallery3, alt: 'Land Rover Defender detailing in the wash bay' },
+  { src: gallery4, alt: 'Indian motorcycle detail job at V.I.P Auto Care' },
+  { src: gallery5, alt: 'Black BMW 3 Series interior and exterior detail' },
+  { src: gallery6, alt: 'Customer vehicle detail result at V.I.P Auto Care' },
+  { src: gallery7, alt: 'Premium auto detailing result at V.I.P Auto Care Wilmington' },
+];
+
+const INSTAGRAM_URL = 'https://www.instagram.com/vip.auto.care/';
+const FACEBOOK_URL  = 'https://www.facebook.com/p/VIP-Auto-Care-61550199819080/';
 
 // SEO Component
 function SEO() {
@@ -104,12 +126,19 @@ export default function HomePage() {
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-8">
             <a href="#services" className="text-sm font-medium text-white/80 hover:text-white hover:text-shadow-sm transition-all uppercase tracking-wider">Services</a>
+            <a href="#gallery" className="text-sm font-medium text-white/80 hover:text-white hover:text-shadow-sm transition-all uppercase tracking-wider">Gallery</a>
             <a href="#reviews" className="text-sm font-medium text-white/80 hover:text-white hover:text-shadow-sm transition-all uppercase tracking-wider">Reviews</a>
             <a href="#about" className="text-sm font-medium text-white/80 hover:text-white hover:text-shadow-sm transition-all uppercase tracking-wider">Location & Hours</a>
           </nav>
 
           {/* CTA Right */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="text-white/60 hover:text-white transition-colors p-2">
+              <Instagram className="w-5 h-5" />
+            </a>
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook" className="text-white/60 hover:text-white transition-colors p-2">
+              <Facebook className="w-5 h-5" />
+            </a>
             <a 
               href="tel:9104058523" 
               className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded font-bold transition-transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(204,31,31,0.3)]"
@@ -141,6 +170,7 @@ export default function HomePage() {
           >
             <nav className="flex flex-col gap-6 mt-8">
               <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold uppercase tracking-wide border-b border-white/10 pb-4">Services</a>
+              <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold uppercase tracking-wide border-b border-white/10 pb-4">Gallery</a>
               <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold uppercase tracking-wide border-b border-white/10 pb-4">Reviews</a>
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold uppercase tracking-wide border-b border-white/10 pb-4">Location & Hours</a>
             </nav>
@@ -148,11 +178,19 @@ export default function HomePage() {
               <p className="text-sm text-white/50 mb-4 uppercase tracking-widest">Call for an appointment</p>
               <a 
                 href="tel:9104058523" 
-                className="flex items-center justify-center gap-3 bg-primary text-white w-full py-4 rounded font-bold text-lg"
+                className="flex items-center justify-center gap-3 bg-primary text-white w-full py-4 rounded font-bold text-lg mb-4"
               >
                 <Phone className="w-5 h-5" />
                 <span>(910) 405-8523</span>
               </a>
+              <div className="flex justify-center gap-6">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors font-medium">
+                  <Instagram className="w-5 h-5" /> Instagram
+                </a>
+                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors font-medium">
+                  <Facebook className="w-5 h-5" /> Facebook
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
@@ -389,6 +427,77 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* GALLERY SECTION */}
+      <section id="gallery" className="py-24 bg-black border-t border-white/5 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-12">
+            <div>
+              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-3">
+                Our <span className="text-primary">Work</span>
+              </h2>
+              <p className="text-lg text-white/60 max-w-xl">
+                Real cars, real results. Every vehicle gets the VIP treatment — from daily drivers to show cars.
+              </p>
+            </div>
+            <div className="flex items-center gap-4 shrink-0">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border border-white/20 hover:border-primary text-white/70 hover:text-white px-5 py-3 rounded font-bold text-sm uppercase tracking-wider transition-all hover:-translate-y-0.5"
+              >
+                <Instagram className="w-4 h-4" />
+                Follow on Instagram
+              </a>
+            </div>
+          </div>
+
+          {/* Masonry-style grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 auto-rows-[220px]">
+            {galleryPhotos.map((photo, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.07 }}
+                className={`relative overflow-hidden rounded group cursor-pointer
+                  ${idx === 0 ? 'col-span-2 row-span-2' : ''}
+                  ${idx === 4 ? 'col-span-2' : ''}
+                `}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <p className="text-white text-sm font-medium leading-tight">{photo.alt}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-white/50 hover:text-primary transition-colors text-sm font-bold uppercase tracking-widest"
+            >
+              <Instagram className="w-4 h-4" />
+              See more on Instagram @vip.auto.care
+              <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ABOUT / LOCATION SECTION */}
       <section id="about" className="py-24 bg-black relative border-t border-white/5">
         <div className="container mx-auto px-4 md:px-6">
@@ -526,6 +635,7 @@ export default function HomePage() {
               <h4 className="font-bold text-white uppercase tracking-wider mb-4">Quick Links</h4>
               <ul className="space-y-2">
                 <li><a href="#services" className="text-white/50 hover:text-primary transition-colors">Services</a></li>
+                <li><a href="#gallery" className="text-white/50 hover:text-primary transition-colors">Gallery</a></li>
                 <li><a href="#reviews" className="text-white/50 hover:text-primary transition-colors">Reviews</a></li>
                 <li><a href="#about" className="text-white/50 hover:text-primary transition-colors">Location & Hours</a></li>
               </ul>
@@ -538,6 +648,14 @@ export default function HomePage() {
                 <li>6402 Market St</li>
                 <li>Wilmington, NC 28405</li>
               </ul>
+              <div className="flex items-center gap-4 mt-6">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="text-white/40 hover:text-primary transition-colors">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook" className="text-white/40 hover:text-primary transition-colors">
+                  <Facebook className="w-5 h-5" />
+                </a>
+              </div>
             </div>
           </div>
           
