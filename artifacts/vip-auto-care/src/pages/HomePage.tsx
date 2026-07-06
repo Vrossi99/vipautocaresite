@@ -5,7 +5,7 @@ import { Phone, Star, MapPin, Clock, CheckCircle2, ChevronRight, Menu, X, Car, D
 // Brand Assets
 import logoImg from '@assets/370072632_122111835296006660_8420904967322855527_n_1783369266816.jpg';
 import shopImg from '@assets/485011143_3864150253829728_6759147202360986384_n_1783369321430.jpg';
-import heroImg from '@assets/generated_images/hero-car.jpg';
+import heroImg from '@assets/485011143_3864150253829728_6759147202360986384_n_1783372127512.jpg';
 import extImg from '@assets/generated_images/service-exterior.jpg';
 import intImg from '@assets/generated_images/service-interior.jpg';
 
