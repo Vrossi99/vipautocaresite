@@ -1,44 +1,50 @@
-# [Project name]
+# V.I.P Auto Care — Premium Marketing Website
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page marketing website for V.I.P Auto Care, a premium auto detailing and car wash business in Wilmington, NC. Designed to build immediate trust, rank locally, and convert visitors into phone calls.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/vip-auto-care run dev` — run the website (managed via the `artifacts/vip-auto-care: web` workflow)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite (static, no backend)
+- Styling: Tailwind CSS v4
+- Animation: Framer Motion
+- Icons: Lucide React
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Main page: `artifacts/vip-auto-care/src/pages/HomePage.tsx`
+- Theme & CSS variables: `artifacts/vip-auto-care/src/index.css`
+- Logo: `attached_assets/370072632_...jpg`
+- Shop photo: `attached_assets/485011143_...jpg`
+- AI-generated images: `attached_assets/generated_images/`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Static single-page site (no backend needed) — scroll anchors for navigation
+- All SEO metadata baked into `index.html` for crawler compatibility (not just client-side `useEffect`)
+- `@assets` alias in vite.config points to `attached_assets/` at workspace root
+- Brand: black (#0D0D0D) + red (#CC1F1F) from actual logo/signage
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Premium marketing site with: cinematic hero, 4.9-star social proof, service category cards, Google review display, About/Location section with real shop photo, bottom CTA band driving phone calls, SEO-optimised footer. Mobile-first with tap-to-call in sticky header.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Plan thoroughly before coding — always produce a full implementation plan before writing any code
+- This is a web agency workflow: Technical Director + Senior UX Designer + Lead Frontend Developer roles
+- Build one phase at a time after plan approval
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Do not add `maximum-scale=1` to the viewport meta — it blocks pinch-zoom for accessibility
+- Image imports use `@assets/` alias, not relative paths
+- No router needed — single page with smooth-scroll anchors only
 
 ## Pointers
 
